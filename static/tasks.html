@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daily tasks · Friday</title>
+    <meta name="description" content="Plan your day: add tasks, tick them off and watch the progress ring fill.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="tasks" data-scene="calm">
+    <main>
+
+        <header class="page-head reveal">
+            <span class="eyebrow">Daily tasks</span>
+            <h1 class="extrude">Your day</h1>
+            <p>Write down what you can’t forget and tick it off. Tasks are saved in this browser for now. Spoken
+                reminders through your earbuds arrive with accounts.</p>
+        </header>
+
+        <div class="task-layout">
+
+            <aside class="panel pad reveal" aria-label="Day overview">
+                <div class="ring-progress" id="ring" style="--p: 0" role="img" aria-label="0 percent done">
+                    <div><b id="ringPct">0%</b><span id="ringText">no tasks yet</span></div>
+                </div>
+                <div class="day-label" id="dayLabel">Today</div>
+                <p class="muted small" id="dayDate" style="text-align:center; margin-bottom:1rem"></p>
+                <div class="day-nav">
+                    <button id="dayPrev" class="btn3d small ghost" type="button" aria-label="Previous day">‹
+                        Prev</button>
+                    <button id="dayToday" class="btn3d small" type="button">Today</button>
+                    <button id="dayNext" class="btn3d small ghost" type="button" aria-label="Next day">Next ›</button>
+                </div>
+                <div class="field" style="margin-top:1.1rem">
+                    <label for="dayPick">Jump to a date</label>
+                    <input id="dayPick" type="date">
+                </div>
+                <div class="btn-row" style="margin-top:1.1rem">
+                    <button id="clearDone" class="btn3d small ghost" type="button">Clear completed</button>
+                </div>
+            </aside>
+
+            <section aria-label="Tasks">
+                <div id="overdue" class="panel pad banner" hidden style="margin-bottom:1.2rem">
+                    <span class="dot" aria-hidden="true"></span>
+                    <p id="overdueText"></p>
+                    <button id="overdueMove" class="btn3d small amber" type="button">Move them to today</button>
+                </div>
+
+                <form id="taskForm" class="panel pad form-grid reveal" autocomplete="off" novalidate>
+                    <div class="field">
+                        <label for="taskText">What do you need to do?</label>
+                        <input id="taskText" type="text" maxlength="120"
+                            placeholder="Finish the data mining assignment">
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem">
+                        <div class="field">
+                            <label for="taskTime">Time (optional)</label>
+                            <input id="taskTime" type="time">
+                        </div>
+                        <div class="field">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="normal">Normal</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="form-msg" id="taskMsg" role="status"></p>
+                    <div class="btn-row"><button class="btn3d" type="submit">Add task</button></div>
+                </form>
+
+                <h2 class="task-section-title">To do <span id="todoCount" class="muted"></span></h2>
+                <ul class="task-list" id="todoList"></ul>
+
+                <h2 class="task-section-title">Done <span id="doneCount" class="muted"></span></h2>
+                <ul class="task-list" id="doneList"></ul>
+            </section>
+
+        </div>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/tasks.js"></script>
+</body>
+
+</html>

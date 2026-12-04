@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reminders · Friday</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="reminders" data-scene="calm">
+    <main class="page">
+        <header class="stub-hero reveal">
+            <span class="pill live">Live</span>
+            <h1 class="extrude">Reminders</h1>
+            <p class="lead">Set verbal reminders. Friday will track them and alert you hands-free through your earbuds.</p>
+        </header>
+
+        <div id="notLoggedIn" hidden class="panel pad reveal" style="max-width:36rem;margin:2rem auto;text-align:center">
+            <p style="margin-bottom:1.2rem">Sign in to manage your reminders.</p>
+            <a class="btn3d" href="account.html">Sign in</a>
+        </div>
+
+        <div id="mainSection" hidden>
+            <!-- Add reminder form -->
+            <section class="panel pad reveal" style="max-width:52rem;margin:2rem auto">
+                <h2 style="margin-bottom:1rem">Add Reminder</h2>
+                <form id="remForm" class="form-grid" novalidate>
+                    <div class="field">
+                        <label for="rmText">What should Friday remind you about?</label>
+                        <input id="rmText" type="text" maxlength="200" placeholder="e.g. Submit lab project report, take water bottle" required>
+                    </div>
+
+                    <div class="grid cols-2">
+                        <div class="field">
+                            <label for="rmTime">Time</label>
+                            <input id="rmTime" type="time" required>
+                        </div>
+                        <div class="field">
+                            <label for="rmRepeat">Repeat frequency</label>
+                            <select id="rmRepeat">
+                                <option value="once">Once</option>
+                                <option value="daily">Daily</option>
+                                <option value="weekdays">Weekdays (Mon-Fri)</option>
+                                <option value="weekends">Weekends (Sat-Sun)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="form-msg" id="remMsg" role="status"></p>
+                    <div class="btn-row">
+                        <button class="btn3d" type="submit">Set Reminder</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Reminders list -->
+            <section style="max-width:52rem;margin:2rem auto">
+                <h2 style="margin-bottom:1rem">Pending Reminders</h2>
+                <ul id="remList" class="task-list" style="list-style:none;padding:0;display:grid;gap:0.8rem">
+                    <li class="ct-empty">No active reminders. Add one above.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/reminders.js"></script>
+</body>
+</html>

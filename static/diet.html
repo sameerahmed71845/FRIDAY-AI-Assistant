@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diet &amp; Lifestyle · Friday</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="diet" data-scene="calm">
+    <main class="page">
+        <header class="stub-hero reveal">
+            <span class="pill live">Live</span>
+            <h1 class="extrude">Diet &amp; Lifestyle</h1>
+            <p class="lead">Configure your meal timings, hydration, workout schedules, and health goals.</p>
+        </header>
+
+        <div id="notLoggedIn" hidden class="panel pad reveal" style="max-width:36rem;margin:2rem auto;text-align:center">
+            <p style="margin-bottom:1.2rem">Sign in to manage your diet and lifestyle plan.</p>
+            <a class="btn3d" href="account.html">Sign in</a>
+        </div>
+
+        <div id="mainSection" hidden>
+            <!-- Add form -->
+            <section class="panel pad reveal" style="max-width:52rem;margin:2rem auto">
+                <h2 style="margin-bottom:1rem">Add Routine / Goal</h2>
+                <form id="dietForm" class="form-grid" novalidate>
+                    <div class="grid cols-2">
+                        <div class="field">
+                            <label for="dtType">Type</label>
+                            <select id="dtType" required>
+                                <option value="meal">Meal (Breakfast/Lunch/Dinner/Snack)</option>
+                                <option value="water">Water / Hydration</option>
+                                <option value="exercise">Exercise / Workout</option>
+                                <option value="sleep">Sleep / Rest</option>
+                                <option value="goal">Personal Health Goal</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="dtLabel">Description / Label</label>
+                            <input id="dtLabel" type="text" maxlength="100" placeholder="e.g. Lunch at cafeteria, 30 min cardio" required>
+                        </div>
+                    </div>
+
+                    <div class="grid cols-2">
+                        <div class="field">
+                            <label for="dtTime">Time of day (optional for goals)</label>
+                            <input id="dtTime" type="time">
+                        </div>
+                        <div class="field">
+                            <label for="dtDays">Schedule / Frequency</label>
+                            <input id="dtDays" type="text" maxlength="60" placeholder="e.g. daily, weekdays, Mon,Wed,Fri" value="daily">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="dtNotes">Extra notes (optional)</label>
+                        <input id="dtNotes" type="text" maxlength="150" placeholder="e.g. Low carb, drink 1 bottle, chest and triceps">
+                    </div>
+
+                    <p class="form-msg" id="dietMsg" role="status"></p>
+                    <div class="btn-row">
+                        <button class="btn3d" type="submit">Save Routine Item</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- List -->
+            <section style="max-width:52rem;margin:2rem auto">
+                <h2 style="margin-bottom:1rem">Active Diet &amp; Routine Plan</h2>
+                <ul id="dietList" class="task-list" style="list-style:none;padding:0;display:grid;gap:0.8rem">
+                    <li class="ct-empty">No diet or lifestyle entries yet. Add your first routine above.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/diet.js"></script>
+</body>
+</html>

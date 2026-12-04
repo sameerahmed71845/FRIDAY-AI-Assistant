@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile · Friday</title>
+    <meta name="description" content="Tell Friday about you so it can be more personal.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="profile" data-scene="calm">
+    <main class="page">
+        <header class="stub-hero reveal">
+            <span class="pill live">Live</span>
+            <h1 class="extrude">My Profile</h1>
+            <p class="lead" id="welcomeLine">Loading your account…</p>
+        </header>
+
+        <!-- not logged in banner -->
+        <div id="notLoggedIn" hidden>
+            <div class="panel pad reveal" style="max-width:36rem; margin:2rem auto; text-align:center">
+                <p style="margin-bottom:1.2rem">You need to be signed in to view your profile.</p>
+                <div class="btn-row" style="justify-content:center">
+                    <a class="btn3d" href="account.html">Sign in / Create account</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- profile form -->
+        <div id="profileSection" hidden>
+            <section class="panel pad reveal" style="max-width:52rem; margin:2rem auto">
+                <h2 style="margin-bottom:1.2rem">About You</h2>
+                <p class="muted" style="margin-bottom:1.5rem">
+                    Friday uses this to give you personalised answers. Everything you save here is only
+                    used to answer your own questions — it is never shared.
+                </p>
+                <form id="profileForm" class="form-grid" novalidate>
+                    <div class="grid cols-2">
+                        <div class="field">
+                            <label for="pfAge">Age</label>
+                            <input id="pfAge" type="number" min="5" max="120" placeholder="e.g. 20">
+                        </div>
+                        <div class="field">
+                            <label for="pfProfession">Profession / field</label>
+                            <input id="pfProfession" type="text" maxlength="80" placeholder="e.g. B.Tech AI & Data Science student">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="pfOccupation">Where you study / work</label>
+                        <input id="pfOccupation" type="text" maxlength="80" placeholder="e.g. VIT-AP University, 3rd year">
+                    </div>
+                    <div class="field">
+                        <label for="pfInterests">Interests &amp; hobbies</label>
+                        <input id="pfInterests" type="text" maxlength="200"
+                            placeholder="e.g. cricket, coding, gym, music">
+                        <p class="field-note">Comma-separated is fine. Friday mentions these when it's helpful.</p>
+                    </div>
+                    <div class="field">
+                        <label for="pfRoutine">Anything else Friday should know</label>
+                        <textarea id="pfRoutine" rows="3" maxlength="400"
+                            placeholder="e.g. I wake up at 7 AM. I prefer concise answers. I am vegetarian."></textarea>
+                    </div>
+                    <p class="form-msg" id="profileMsg" role="status"></p>
+                    <div class="btn-row">
+                        <button class="btn3d" type="submit" id="profileSave">Save profile</button>
+                        <button class="btn3d ghost" type="button" id="logoutBtn">Sign out</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- quick links -->
+            <section class="section" style="max-width:52rem; margin:2rem auto">
+                <h2 style="margin-bottom:1rem">Your data pages</h2>
+                <div class="grid cols-3">
+                    <a class="card3d reveal" href="schedule.html">
+                        <div class="inner">
+                            <div class="icon lift-2">🗓️</div>
+                            <h3 class="lift-1">Schedule</h3>
+                            <p class="lift-1">Classes, meetings and timetable.</p>
+                            <span class="pill live lift-1">Live</span>
+                        </div>
+                    </a>
+                    <a class="card3d reveal" href="diet.html">
+                        <div class="inner">
+                            <div class="icon lift-2">🥗</div>
+                            <h3 class="lift-1">Diet &amp; lifestyle</h3>
+                            <p class="lift-1">Meals, water, gym and goals.</p>
+                            <span class="pill live lift-1">Live</span>
+                        </div>
+                    </a>
+                    <a class="card3d reveal" href="reminders.html">
+                        <div class="inner">
+                            <div class="icon lift-2">🔔</div>
+                            <h3 class="lift-1">Reminders</h3>
+                            <p class="lift-1">Spoken alerts in your ear.</p>
+                            <span class="pill live lift-1">Live</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

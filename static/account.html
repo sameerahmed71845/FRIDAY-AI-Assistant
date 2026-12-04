@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account · Friday</title>
+    <meta name="description" content="Create your Friday account with basic info or sign in via MongoDB.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="account" data-scene="minimal">
+    <main>
+        <div class="account-layout">
+
+            <section class="panel pad reveal" aria-labelledby="acct-title">
+                <div class="seg" role="tablist" aria-label="Account action">
+                    <button id="tabCreate" role="tab" type="button" aria-selected="true"
+                        aria-controls="accountForm">Create account</button>
+                    <button id="tabSignin" role="tab" type="button" aria-selected="false"
+                        aria-controls="accountForm">Sign in</button>
+                </div>
+
+                <h1 id="acct-title" style="font-size:1.9rem">Create your account</h1>
+                <p class="muted" id="acctLead">Enter your details and basic profile info. After verification, Friday opens automatically.</p>
+
+                <form id="accountForm" class="form-grid" novalidate autocomplete="on">
+                    <div class="field" data-for="create">
+                        <label for="fullName">Full name *</label>
+                        <input id="fullName" type="text" maxlength="40" autocomplete="name" placeholder="Sameer">
+                    </div>
+                    <div class="field">
+                        <label for="email">Email *</label>
+                        <input id="email" type="email" maxlength="120" autocomplete="email"
+                            placeholder="you@example.com">
+                    </div>
+                    <div class="field">
+                        <label for="password">Password *</label>
+                        <div class="pw-row">
+                            <input id="password" type="password" maxlength="100" autocomplete="new-password"
+                                placeholder="At least 8 characters">
+                            <button id="pwToggle" class="pw-toggle" type="button" aria-label="Show password"
+                                aria-pressed="false">Show</button>
+                        </div>
+                        <div class="strength" id="strength" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i>
+                        </div>
+                        <p class="field-note" id="strengthText" data-for="create">Use 8 or more characters with letters
+                            and numbers.</p>
+                    </div>
+                    <div class="field" data-for="create">
+                        <label for="confirm">Confirm password *</label>
+                        <input id="confirm" type="password" maxlength="100" autocomplete="new-password"
+                            placeholder="Type it again">
+                    </div>
+
+                    <!-- Basic Onboarding Info collected during registration -->
+                    <div class="grid cols-2" data-for="create">
+                        <div class="field">
+                            <label for="obAge">Age</label>
+                            <input id="obAge" type="number" min="5" max="120" placeholder="e.g. 20"
+                                style="font:inherit;color:var(--text);width:100%;background:var(--field-bg);border:1px solid var(--glass-line);border-radius:12px;padding:0.65rem 0.8rem">
+                        </div>
+                        <div class="field">
+                            <label for="obProfession">Profession / Course</label>
+                            <input id="obProfession" type="text" maxlength="80" placeholder="e.g. B.Tech AI & DS">
+                        </div>
+                    </div>
+
+                    <div class="field" data-for="create">
+                        <label for="obOccupation">College / Workplace</label>
+                        <input id="obOccupation" type="text" maxlength="80" placeholder="e.g. University / Company">
+                    </div>
+
+                    <div class="grid cols-2" data-for="create">
+                        <div class="field">
+                            <label for="obCallName">What should Friday call you? *</label>
+                            <input id="obCallName" type="text" maxlength="24" placeholder="e.g. Boss, Sameer">
+                        </div>
+                        <div class="field">
+                            <label for="obWakeCmd">Wake command *</label>
+                            <input id="obWakeCmd" type="text" maxlength="40" value="Wake up Friday" placeholder="Wake up Friday">
+                        </div>
+                    </div>
+
+                    <div class="field" data-for="create">
+                        <label for="obRoutine">Basic daily routine (optional)</label>
+                        <textarea id="obRoutine" rows="2" maxlength="300" placeholder="e.g. College 9 AM to 4 PM, gym at 6:30 PM"></textarea>
+                    </div>
+
+                    <label class="check" data-for="create">
+                        <input id="terms" type="checkbox">
+                        <span>I agree to store my account and personal schedule securely in MongoDB for <a href="privacy.html">Friday</a>.</span>
+                    </label>
+                    <p class="form-msg" id="acctMsg" role="status"></p>
+                    <div class="btn-row"><button id="acctSubmit" class="btn3d" type="submit">Verify &amp; Open Friday</button>
+                    </div>
+                </form>
+
+                <p class="field-note" style="margin-top:1.2rem">Powered by MongoDB (`friday` database). Your schedule, profile, and reminders sync across sessions.</p>
+            </section>
+
+            <div class="card3d id-card reveal" aria-hidden="true">
+                <div class="inner">
+                    <div style="display:flex; justify-content:space-between; align-items:center">
+                        <div class="chipmark lift-2"></div>
+                        <span class="pill live lift-1">Friday ID</span>
+                    </div>
+                    <div class="lift-2">
+                        <div class="id-name" id="idName">Your name</div>
+                        <div class="id-sub" id="idEmail">you@example.com</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/account.js"></script>
+</body>
+
+</html>

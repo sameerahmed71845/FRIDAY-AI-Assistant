@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Assistant · Friday</title>
+    <meta name="description"
+        content="Talk to Friday: tap or hold the 3D atomic orb, or turn on hands-free mode.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="assistant" data-scene="minimal" data-mode="idle" data-lock="false">
+    <main>
+        <div class="console">
+
+            <!-- LEFT: the 3D atomic/molecular dot orb and its controls -->
+            <div class="col sticky">
+                <header class="top">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.8rem">
+                        <h1 id="title" class="extrude" style="margin:0">Friday</h1>
+                        <button id="voiceToggle" class="btn3d small ghost" type="button" aria-pressed="true">🔊 Voice On</button>
+                    </div>
+                    <p id="status" class="status" role="status" aria-live="polite">Starting…</p>
+                </header>
+
+                <section class="stage">
+                    <div class="orb-wrap">
+                        <canvas id="orb3d" aria-hidden="true"></canvas>
+                        <button id="talk" class="orb" type="button" aria-label="Tap or hold to talk">
+                            <span class="ring" aria-hidden="true"></span>
+                            <span class="core" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                    <p class="hint">Tap or hold the molecular orb (or Space bar) while you speak.</p>
+                </section>
+
+                <section id="callCard" class="panel callcard" role="alertdialog" aria-labelledby="callCardTitle" hidden>
+                    <div>
+                        <p id="callCardTitle" class="cc-title"></p>
+                        <p id="callCardSub" class="cc-sub"></p>
+                    </div>
+                    <div id="callCardBtns" class="cc-btns"></div>
+                </section>
+
+                <section class="panel handsfree" aria-label="Hands-free mode">
+                    <div class="hf-row">
+                        <div>
+                            <p class="hf-title">Hands-free mode</p>
+                            <p class="hf-state" id="hfState" data-on="false">Off</p>
+                        </div>
+                        <button id="hfToggle" class="btn3d small" type="button" aria-pressed="false">Turn on</button>
+                    </div>
+                    <p class="hf-help" id="hfHelp"></p>
+                    <label class="check">
+                        <input type="checkbox" id="hfGreet" checked>
+                        Greet me when my earbuds connect
+                    </label>
+                </section>
+            </div>
+
+            <!-- RIGHT: conversation and settings -->
+            <div class="col">
+                <section class="panel log" id="log" aria-label="Conversation"></section>
+
+                <form id="textForm" class="panel textbar" autocomplete="off">
+                    <label class="sr" for="textInput">Type a question</label>
+                    <input id="textInput" type="text" maxlength="500" placeholder="Or type a question (e.g. What is my schedule on Monday?)">
+                    <button class="btn3d small" type="submit">Send</button>
+                </form>
+
+                <dl class="panel timing" id="timing" hidden>
+                    <div>
+                        <dt>Speech to text</dt>
+                        <dd id="tStt">–</dd>
+                    </div>
+                    <div>
+                        <dt>First answer</dt>
+                        <dd id="tFirst">–</dd>
+                    </div>
+                    <div>
+                        <dt>Total</dt>
+                        <dd id="tTotal">–</dd>
+                    </div>
+                </dl>
+
+                <details class="panel settings" id="settingsBox">
+                    <summary>Assistant settings</summary>
+                    <div class="fields">
+                        <div class="field">
+                            <label for="earbudSelect">Audio / Bluetooth device</label>
+                            <select id="earbudSelect"></select>
+                            <p class="field-note">Friday detects your active Bluetooth earbuds automatically and shows them below.</p>
+                        </div>
+                        <div class="grid cols-2">
+                            <div class="field">
+                                <label for="assistantName">Assistant name</label>
+                                <input id="assistantName" type="text" maxlength="24">
+                            </div>
+                            <div class="field">
+                                <label for="callName">What should it call you?</label>
+                                <input id="callName" type="text" maxlength="24">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="wakeCommand">Activation wake command</label>
+                            <input id="wakeCommand" type="text" maxlength="40" placeholder="Wake up Friday">
+                        </div>
+                        <div class="field">
+                            <label for="voice">Voice</label>
+                            <select id="voice"></select>
+                        </div>
+                        <div class="field">
+                            <label for="rate">Speaking speed</label>
+                            <input id="rate" type="range" min="0.8" max="1.3" step="0.05">
+                        </div>
+                        <label class="check">
+                            <input type="checkbox" id="askBeforeCall" checked>
+                            Ask me to confirm before calling (recommended)
+                        </label>
+                        <div><button id="testVoice" class="btn3d small ghost" type="button">Test voice</button></div>
+                    </div>
+                </details>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM SECTION: Active User/Device Info + Two Main Options (1-Week Timetable & Contacts) -->
+        <section class="section" style="margin-top:2.5rem" aria-label="Active wearable status and quick tools">
+            <div class="panel pad reveal" style="margin-bottom:1.4rem">
+                <div class="grid cols-3" style="gap:1rem">
+                    <div>
+                        <span class="muted small">Calls you</span>
+                        <div style="font-weight:700; font-size:1.05rem; color:var(--ice)" id="bottomCallName">boss</div>
+                    </div>
+                    <div>
+                        <span class="muted small">Wake command</span>
+                        <div style="font-weight:700; font-size:1.05rem; color:var(--amber)" id="bottomWakeCmd">Wake up Friday</div>
+                    </div>
+                    <div>
+                        <span class="muted small">Connected Bluetooth / Audio</span>
+                        <div style="font-weight:700; font-size:1.05rem; color:var(--ok)" id="btDeviceName">Checking…</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid cols-2">
+                <a class="card3d feature-card reveal" href="schedule.html">
+                    <div class="inner">
+                        <div class="icon lift-2" aria-hidden="true">🗓️</div>
+                        <h3 class="lift-1">1-Week Timetable &amp; Reminders (Sun–Sun)</h3>
+                        <p class="lift-1">Save your entire Sunday-to-Sunday weekly schedule and reminders in MongoDB so Friday can answer “What is my schedule on Monday?”</p>
+                        <span class="pill live lift-1">Open Timetable &amp; Reminders</span>
+                    </div>
+                </a>
+
+                <a class="card3d feature-card reveal" href="contacts.html">
+                    <div class="inner">
+                        <div class="icon lift-2" aria-hidden="true">📞</div>
+                        <h3 class="lift-1">Contacts</h3>
+                        <p class="lift-1">Save quick-dial numbers and nicknames so you can say “call Mom” hands-free through your earbuds.</p>
+                        <span class="pill live lift-1">Open Contacts</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/friday.js"></script>
+</body>
+
+</html>

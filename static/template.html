@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PAGE TITLE · Friday</title>
+    <meta name="description" content="One sentence about this page.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<!--
+  HOW TO MAKE A NEW PAGE
+  1. Copy this file and rename it (for example: notes.html).
+  2. Change data-page to a short id (for example "notes").
+  3. Add ONE line for it in js/layout.js, in the PAGES list. That puts it in the menu.
+  4. Fill in <main>. Use the ready-made pieces from css/styles.css:
+       .card3d (tilts)   .panel (flat glass)   .btn3d (pressable key)   .extrude (3D heading)   .reveal (flies in)
+  data-scene picks the 3D background: "calm" (floating shards), "minimal" (dust only), "hero" (glasses), "none".
+-->
+
+<body data-page="template" data-scene="calm">
+    <main>
+
+        <header class="page-head reveal">
+            <span class="eyebrow">Small label</span>
+            <h1 class="extrude">Page title</h1>
+            <p>A sentence that explains the page.</p>
+        </header>
+
+        <div class="grid cols-3">
+            <div class="card3d feat reveal">
+                <div class="inner">
+                    <h3 class="lift-1">Card one</h3>
+                    <p class="lift-1">Text that floats above the card.</p>
+                </div>
+            </div>
+            <div class="card3d feat reveal">
+                <div class="inner">
+                    <h3 class="lift-1">Card two</h3>
+                    <p class="lift-1">Hover it: it tilts toward your pointer.</p>
+                </div>
+            </div>
+            <div class="card3d feat reveal">
+                <div class="inner">
+                    <h3 class="lift-1">Card three</h3>
+                    <p class="lift-1">Add as many as you like.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-row reveal" style="margin-top:2rem"><a class="btn3d" href="index.html">A button</a><a
+                class="btn3d ghost" href="assistant.html">Another</a></div>
+
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+    <!-- <script src="js/your-page.js"></script>  (add your own script here if the page needs one) -->
+</body>
+
+</html>

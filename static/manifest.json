@@ -1,0 +1,18 @@
+{
+  "name": "Friday AI Assistant",
+  "short_name": "Friday",
+  "description": "Voice-first wearable AI assistant for earbuds and smart glasses.",
+  "start_url": "/assistant.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05070f",
+  "theme_color": "#05070f",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2305070f' stroke='%237fd4ff' stroke-width='6'/><text x='50' y='63' font-size='38' text-anchor='middle' fill='%237fd4ff' font-family='sans-serif' font-weight='bold'>F</text></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

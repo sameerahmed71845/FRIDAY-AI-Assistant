@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Friday · AI Smart Glasses & Personal Voice Assistant</title>
+    <meta name="description"
+        content="Friday is a hands-free wearable AI assistant built for smart glasses and earbuds, powered by MongoDB and Groq AI.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="home" data-scene="hero">
+    <main>
+
+        <!-- HERO: First look with 3D rotating smart glasses -->
+        <section class="hero">
+            <div>
+                <span class="eyebrow reveal">AI Smart Glasses · Wearable Assistant</span>
+                <h1 class="extrude reveal">Friday</h1>
+                <p class="lead reveal">Your personal voice-first AI companion inspired by smart glasses.
+                    Testing live through your Bluetooth earbuds today — ready for lightweight smart glasses frames next.</p>
+                <div class="btn-row reveal">
+                    <a class="btn3d" href="#get-started">Get Started ↓</a>
+                    <a class="btn3d ghost" href="assistant.html">Try Assistant</a>
+                </div>
+                <div class="hero-chips reveal">
+                    <span class="pill live">3D Wearable UI</span>
+                    <span class="pill live">Bluetooth Earbuds</span>
+                    <span class="pill live">MongoDB Sync</span>
+                    <span class="pill progress">Smart Glasses Ready</span>
+                </div>
+            </div>
+            <!-- Fallback CSS glasses shown only if WebGL is unavailable -->
+            <div class="css-glasses" aria-hidden="true"><i class="lens l"></i><i class="bridge"></i><i
+                    class="lens r"></i><i class="arm l"></i><i class="arm r"></i></div>
+        </section>
+
+        <!-- ABOUT THE PROJECT -->
+        <section class="section" aria-labelledby="today-h">
+            <div class="section-head reveal">
+                <span class="eyebrow">The Project</span>
+                <h2 id="today-h">Hands-free intelligence in your ear</h2>
+                <p>No tapping screens. Speak naturally, hear real-time answers, and manage your entire Sunday-to-Sunday week.</p>
+            </div>
+            <div class="grid cols-3">
+                <div class="card3d feature-card reveal">
+                    <div class="inner">
+                        <div class="icon lift-2" aria-hidden="true">🕶️</div>
+                        <h3 class="lift-1">Smart Glasses Prototype</h3>
+                        <p class="lift-1">Designed around microphone + speaker frames connected via Bluetooth. Testing on earbuds right now.</p>
+                        <span class="pill live lift-1">Earbuds Live</span>
+                    </div>
+                </div>
+                <div class="card3d feature-card reveal">
+                    <div class="inner">
+                        <div class="icon lift-2" aria-hidden="true">⚛️</div>
+                        <h3 class="lift-1">3D Molecular Voice Core</h3>
+                        <p class="lift-1">Fast Groq Whisper voice recognition + streaming LLaMA replies spoken straight into your ear.</p>
+                        <span class="pill live lift-1">Live</span>
+                    </div>
+                </div>
+                <div class="card3d feature-card reveal">
+                    <div class="inner">
+                        <div class="icon lift-2" aria-hidden="true">🗓️</div>
+                        <h3 class="lift-1">Sunday–Sunday Timetable</h3>
+                        <p class="lift-1">Save your full weekly schedule &amp; reminders in MongoDB. Ask “What is my schedule on Monday?”</p>
+                        <span class="pill live lift-1">MongoDB</span>
+                    </div>
+                </div>
+                <div class="card3d feature-card reveal">
+                    <div class="inner">
+                        <div class="icon lift-2" aria-hidden="true">🔔</div>
+                        <h3 class="lift-1">24/7 Spoken Reminders</h3>
+                        <p class="lift-1">Background daemon speaks your due reminders directly through your Bluetooth audio even when tabs close.</p>
+                        <span class="pill live lift-1">Background</span>
+                    </div>
+                </div>
+                <div class="card3d feature-card reveal">
+                    <div class="inner">
+                        <div class="icon lift-2" aria-hidden="true">📞</div>
+                        <h3 class="lift-1">Voice Quick Calls</h3>
+                        <p class="lift-1">Save contacts and say “call Mom” hands-free with safe voice confirmation before dialing.</p>
+                        <span class="pill live lift-1">Live</span>
+                    </div>
+                </div>
+                <div class="card3d feature-card reveal">
+                    <div class="inner">
+                        <div class="icon lift-2" aria-hidden="true">🌐</div>
+                        <h3 class="lift-1">Live Tools &amp; Context</h3>
+                        <p class="lift-1">Weather, live web search with sources, and persistent conversation memory across turns.</p>
+                        <span class="pill live lift-1">Live</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section" aria-labelledby="how-h">
+            <div class="grid cols-2" style="align-items:center">
+                <div class="reveal">
+                    <span class="eyebrow">Architecture</span>
+                    <h2 id="how-h">Three layers, one voice</h2>
+                    <div class="steps">
+                        <div class="step">
+                            <div>
+                                <h3>1. You speak</h3>
+                                <p>Earbuds or smart glasses capture your voice over Bluetooth and stream responses directly to your ear.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div>
+                                <h3>2. Control Center &amp; Bridge</h3>
+                                <p>Your profile, weekly timetable, diet, and contacts are managed cleanly and synced via MongoDB.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div>
+                                <h3>3. Friday AI Brain</h3>
+                                <p>Whisper transcribes your voice, Groq AI checks your personal MongoDB context, and speaks back in seconds.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="iso reveal" role="img"
+                    aria-label="Three stacked layers: glasses and earbuds, phone or laptop bridge, and Friday AI + MongoDB">
+                    <div class="iso-scene">
+                        <div class="iso-plate" style="--i:0; --c: var(--violet)">
+                            <div>Friday Brain + MongoDB<small>Groq AI, Whisper, Schedule</small></div>
+                        </div>
+                        <div class="iso-plate" style="--i:1; --c: var(--ice)">
+                            <div>Phone / Web Bridge<small>Listening &amp; voice control</small></div>
+                        </div>
+                        <div class="iso-plate" style="--i:2; --c: var(--amber)">
+                            <div>Earbuds / Smart Glasses<small>Microphone + Speaker</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCROLL DOWN: CREATE ACCOUNT OR SIGN IN -->
+        <section id="get-started" class="section" aria-labelledby="auth-choice-h">
+            <div class="section-head reveal" style="text-align:center; margin-inline:auto">
+                <span class="eyebrow">Get Started</span>
+                <h2 id="auth-choice-h">Create your account or Sign in</h2>
+                <p>Verify your details and set up your personal assistant preferences, then jump straight into Friday.</p>
+            </div>
+
+            <div class="grid cols-2" style="max-width:58rem; margin:0 auto">
+                <div class="card3d reveal">
+                    <div class="inner" style="display:flex; flex-direction:column; gap:0.8rem; min-height:15rem">
+                        <span class="pill live lift-1" style="align-self:flex-start">New User</span>
+                        <h3 class="lift-1" style="font-size:1.5rem; margin:0.2rem 0 0">Create Account</h3>
+                        <p class="muted lift-1" style="margin:0">
+                            Register with MongoDB, verify your basic info (name, age, profession, how Friday should call you, and your wake command), and launch the assistant.
+                        </p>
+                        <div class="btn-row lift-2" style="margin-top:auto; padding-top:0.8rem">
+                            <a class="btn3d" href="account.html?mode=create">Create Account</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card3d reveal">
+                    <div class="inner" style="display:flex; flex-direction:column; gap:0.8rem; min-height:15rem">
+                        <span class="pill progress lift-1" style="align-self:flex-start">Returning User</span>
+                        <h3 class="lift-1" style="font-size:1.5rem; margin:0.2rem 0 0">Sign In</h3>
+                        <p class="muted lift-1" style="margin:0">
+                            Already set up your Friday ID? Sign in to restore your Sunday-to-Sunday schedule, reminders, contacts, and open the assistant immediately.
+                        </p>
+                        <div class="btn-row lift-2" style="margin-top:auto; padding-top:0.8rem">
+                            <a class="btn3d amber" href="account.html?mode=signin">Sign In</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+</body>
+
+</html>

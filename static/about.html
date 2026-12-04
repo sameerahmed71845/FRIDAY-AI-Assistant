@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About · Friday</title>
+    <meta name="description" content="What Friday is, how it is built and where it is going.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="about" data-scene="calm">
+    <main>
+        <header class="page-head reveal">
+            <span class="eyebrow">About</span>
+            <h1 class="extrude">What is Friday?</h1>
+            <p>A voice-first AI assistant that lives in your ears. It starts with ordinary Bluetooth earbuds and is
+                designed to move into smart glasses.</p>
+        </header>
+
+        <div class="grid cols-3">
+            <div class="card3d feat reveal">
+                <div class="inner">
+                    <h3 class="lift-1">The idea</h3>
+                    <p class="lift-1">Ask a question or give a command without touching a phone. The answer arrives in
+                        your ear in a sentence or two.</p>
+                </div>
+            </div>
+            <div class="card3d feat reveal">
+                <div class="inner">
+                    <h3 class="lift-1">The software first</h3>
+                    <p class="lift-1">The assistant, website and app come first. The glasses are a container for a
+                        microphone and a speaker, so they come last.</p>
+                </div>
+            </div>
+            <div class="card3d feat reveal">
+                <div class="inner">
+                    <h3 class="lift-1">Built to be honest</h3>
+                    <p class="lift-1">It shows its sources, says “I couldn’t confirm that”, and never claims to do
+                        things it can’t.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="section" aria-labelledby="stack-h">
+            <div class="section-head reveal">
+                <h2 id="stack-h">How it’s built</h2>
+            </div>
+            <div class="grid cols-2">
+                <div class="panel pad reveal">
+                    <h3>The website</h3>
+                    <p class="muted">Plain HTML, CSS and JavaScript with no framework. One stylesheet
+                        (<code>css/styles.css</code>) styles every page, and three.js draws the 3D scenes.</p>
+                </div>
+                <div class="panel pad reveal">
+                    <h3>The brain</h3>
+                    <p class="muted">A small Python server (FastAPI). It turns speech into text, picks the right tool
+                        (weather, live scores, web search), and streams a short answer back so Friday can start talking
+                        early.</p>
+                </div>
+                <div class="panel pad reveal">
+                    <h3>Where answers come from</h3>
+                    <p class="muted">Groq runs the speech recognition and the AI models. Weather comes from Open-Meteo,
+                        live cricket from CricketData.org, and web results from Tavily or DuckDuckGo.</p>
+                </div>
+                <div class="panel pad reveal">
+                    <h3>What it can’t do yet</h3>
+                    <p class="muted">It can’t save your schedule online, run in the background on a phone, or place a
+                        call on its own from a laptop. Those arrive with accounts and the Android app.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="btn-row reveal"><a class="btn3d" href="assistant.html">Open the assistant</a><a
+                    class="btn3d ghost" href="help.html">Setup help</a><a class="btn3d ghost"
+                    href="privacy.html">Privacy notes</a></div>
+        </section>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+</body>
+
+</html>

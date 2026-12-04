@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Help · Friday</title>
+    <meta name="description" content="How to start Friday, fix common problems and use each feature.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="help" data-scene="minimal">
+    <main>
+        <header class="page-head reveal">
+            <span class="eyebrow">Help</span>
+            <h1 class="extrude">Get Friday running</h1>
+            <p>Start the server, connect your earbuds, and fix the usual hiccups.</p>
+        </header>
+
+        <article class="prose panel pad reveal" style="max-width:52rem">
+
+            <h2 id="start" style="margin-top:0">1. Start the server</h2>
+            <p>Friday needs its small server running. Open PowerShell in the project folder and run:</p>
+            <pre class="code">venv\Scripts\activate
+uvicorn main:app --reload --port 8000</pre>
+            <p>Then open <code>http://localhost:8000</code> in <b>Chrome or Edge</b>. Leave the terminal open: closing
+                it stops Friday.</p>
+
+            <h2 id="uvicorn">“uvicorn is not recognized”</h2>
+            <p>That means this terminal doesn’t have the project’s virtual environment turned on. Look at the start of
+                the prompt: it should begin with <code>(venv)</code>.</p>
+            <ol>
+                <li>Run <code>venv\Scripts\activate</code>, then run the uvicorn command again.</li>
+                <li>Still not found? Run it through Python instead:
+                    <code>python -m uvicorn main:app --reload --port 8000</code></li>
+                <li>No <code>venv</code> folder, or packages are missing? Run these once:</li>
+            </ol>
+            <pre class="code">python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt</pre>
+            <p>If PowerShell refuses to run <code>activate</code> (“running scripts is disabled”), run
+                <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once, or use Command Prompt instead.
+            </p>
+
+            <h2 id="keys">2. Your keys (.env file)</h2>
+            <ul>
+                <li><code>GROQ_API_KEY</code> is required. Free at console.groq.com.</li>
+                <li><code>TAVILY_API_KEY</code> is optional but gives better web answers. Free at tavily.com.</li>
+                <li><code>CRICAPI_KEY</code> is optional and gives exact live cricket scores. Free at cricketdata.org.
+                </li>
+                <li><code>DEFAULT_CITY</code> is the city used when you just ask “what’s the weather?”.</li>
+            </ul>
+            <p>After editing <code>.env</code>, stop the server (Ctrl+C) and start it again.</p>
+
+            <h2 id="earbuds">3. The earbuds lock</h2>
+            <p>Friday only works while your earbuds are your <b>active sound device</b>. Connect them, allow the
+                microphone, and pick them once in the assistant settings (the page often does this for you). If it says
+                the earbuds are connected but not active, choose them as the output in your system sound settings. For
+                testing without earbuds, untick “Only work when my earbuds are connected”.</p>
+
+            <h2 id="handsfree">4. Hands-free mode</h2>
+            <p>Turn it on, then say <b>“wake up Friday”</b> or tap your earbud. Ask your question, and say <b>“bye
+                    Friday”</b> when you’re done. It falls asleep by itself after 12 quiet seconds. It needs Chrome or
+                Edge and an internet connection, because the browser sends the audio to its speech service.</p>
+
+            <h2 id="calls">5. Calling people</h2>
+            <p>Save up to 10 people on the <a href="contacts.html">Contacts page</a>, then say <b>“call Mom”</b> on the
+                assistant page. Friday asks you to confirm. A laptop can only hand the number to whatever app opens
+                phone links (for example Windows Phone Link); the Android app will dial directly.</p>
+
+            <h2 id="problems">6. Common problems</h2>
+            <ul>
+                <li><b>“Microphone is blocked.”</b> Click the lock icon in the address bar, set Microphone to Allow,
+                    reload.</li>
+                <li><b>Replies feel slow.</b> Run <code>python eval_friday.py</code> to measure, and add a Tavily key
+                    for faster web answers.</li>
+                <li><b>An answer looks wrong.</b> Open the source links under it. Friday is told to say “I couldn’t
+                    confirm that” when the data is thin, but web answers can still be wrong.</li>
+                <li><b>The 3D background is missing.</b> Your browser or graphics driver blocked WebGL. The site
+                    switches to a flat look automatically and everything still works.</li>
+            </ul>
+        </article>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+</body>
+
+</html>

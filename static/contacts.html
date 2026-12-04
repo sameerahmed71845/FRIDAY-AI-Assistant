@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contacts · Friday</title>
+    <meta name="description" content="Save up to 10 important numbers, then say “call Mom” to Friday.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="contacts" data-scene="calm">
+    <main>
+
+        <header class="page-head reveal">
+            <span class="eyebrow">Quick contacts</span>
+            <h1 class="extrude">Your people</h1>
+            <p>Save up to 10 important numbers (not your whole call log). Then, on the Assistant page, say “call Mom”
+                and Friday dials. Numbers stay in this browser and are never sent to the server or the AI.</p>
+        </header>
+
+        <div class="two-col">
+
+            <section aria-labelledby="saved-h">
+                <div class="panel pad reveal" style="margin-bottom:1.2rem">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:0.7rem">
+                        <h2 id="saved-h" style="margin:0; font-size:1.1rem">Saved contacts</h2>
+                        <span id="ctCount" class="muted small">0 of 10 saved</span>
+                    </div>
+                    <div class="meter" id="ctMeter" aria-hidden="true"><i></i></div>
+                </div>
+                <ul class="ct-list" id="ctList"></ul>
+            </section>
+
+            <aside>
+                <form id="ctForm" class="panel pad form-grid reveal" autocomplete="off" novalidate
+                    aria-labelledby="form-h">
+                    <h2 id="form-h" style="margin:0; font-size:1.1rem">Add a contact</h2>
+                    <div class="field">
+                        <label for="ctName">Name</label>
+                        <input id="ctName" type="text" maxlength="24" placeholder="Mom">
+                    </div>
+                    <div class="field">
+                        <label for="ctNumber">Phone number</label>
+                        <input id="ctNumber" type="tel" inputmode="tel" maxlength="20" placeholder="+91 98765 43210">
+                    </div>
+                    <div class="field">
+                        <label for="ctAliases">Also called (optional, comma separated)</label>
+                        <input id="ctAliases" type="text" maxlength="60" placeholder="Amma, Mummy">
+                        <p class="field-note">Friday listens for these too. Short names like “Dad” need a close match,
+                            so add nicknames.</p>
+                    </div>
+                    <p class="form-msg" id="ctMsg" role="status"></p>
+                    <div class="btn-row">
+                        <button id="ctSave" class="btn3d" type="submit">Save contact</button>
+                        <button id="ctCancelEdit" class="btn3d ghost" type="button" hidden>Cancel edit</button>
+                    </div>
+                </form>
+
+                <div class="card3d reveal" style="margin-top:1.4rem" data-notilt>
+                    <div class="inner">
+                        <h3 class="lift-1" style="margin-bottom:0.3rem">How calling works</h3>
+                        <p class="lift-1 muted small" style="margin:0">On the Assistant page, say <b>“call Mom”</b>.
+                            Friday asks you to confirm, then hands the number to your phone’s dialer. On a laptop that
+                            means whatever app opens phone links; the Android app will dial directly.</p>
+                        <div class="btn-row lift-2" style="margin-top:1rem"><a class="btn3d small"
+                                href="assistant.html">Open the assistant</a></div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/contacts.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy · Friday</title>
+    <meta name="description" content="What stays on your device and what is sent to online services.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="privacy" data-scene="minimal">
+    <main>
+        <header class="page-head reveal">
+            <span class="eyebrow">Privacy notes</span>
+            <h1 class="extrude">Where your data goes</h1>
+            <p>Friday is a prototype with no accounts yet. Here is exactly what stays on your device and what leaves it.
+            </p>
+        </header>
+
+        <article class="prose panel pad reveal" style="max-width:52rem">
+            <h2 style="margin-top:0">Stays in your browser</h2>
+            <ul>
+                <li><b>Quick contacts</b> (names, numbers, nicknames). Never sent to the server or the AI. Saying “call
+                    Mom” is recognised in the page itself.</li>
+                <li><b>Daily tasks.</b> Saved only in this browser.</li>
+                <li><b>Your settings</b> (assistant name, voice, earbuds choice).</li>
+                <li><b>Passwords.</b> The account form is only a preview for now. It stores and sends nothing.</li>
+            </ul>
+
+            <h2>Sent to online services</h2>
+            <ul>
+                <li><b>Hold-to-talk audio</b> goes to your Friday server, which forwards it to Groq to turn it into
+                    text.</li>
+                <li><b>Hands-free listening</b> uses the browser’s own speech recognition. Chrome and Edge send that
+                    audio to their speech service while hands-free mode is on.</li>
+                <li><b>Your questions</b> (typed or spoken) go to Groq so the AI can answer, along with the last few
+                    messages of the conversation.</li>
+                <li><b>Web searches</b> the AI decides to make go to Tavily or DuckDuckGo. <b>Weather</b> questions send
+                    only a city name to Open-Meteo. <b>Cricket</b> questions send only a team name to CricketData.org.
+                </li>
+            </ul>
+
+            <h2>What Friday does not do</h2>
+            <ul>
+                <li>It does not keep a history of your conversations on the server.</li>
+                <li>It does not use analytics or advertising trackers.</li>
+                <li>It never sees your phone numbers.</li>
+            </ul>
+
+            <h2>Your controls</h2>
+            <ul>
+                <li>Clear contacts and tasks by deleting them on their pages, or clear this site’s data in your browser
+                    settings.</li>
+                <li>Turn hands-free mode off to stop continuous listening.</li>
+                <li>Set <code>ENABLE_WEB_SEARCH=false</code> in <code>.env</code> to stop web searches.</li>
+            </ul>
+            <p class="muted small">This page describes the prototype as it works today. It will be updated when accounts
+                and cloud storage arrive.</p>
+        </article>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+</body>
+
+</html>

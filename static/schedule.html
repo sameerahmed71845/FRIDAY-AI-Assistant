@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weekly Timetable &amp; Reminders · Friday</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="schedule" data-scene="calm">
+    <main class="page">
+        <header class="stub-hero reveal">
+            <span class="pill live">MongoDB Synced · Sunday to Sunday</span>
+            <h1 class="extrude">Weekly Timetable</h1>
+            <p class="lead">Store your full 1-week schedule &amp; reminders (Sunday to Sunday). Ask Friday “What is my schedule on Monday?” anytime.</p>
+        </header>
+
+        <div id="notLoggedIn" hidden class="panel pad reveal" style="max-width:36rem;margin:2rem auto;text-align:center">
+            <p style="margin-bottom:1.2rem">Sign in to save your Sunday-to-Sunday timetable in MongoDB.</p>
+            <a class="btn3d" href="account.html?mode=signin">Sign in</a>
+        </div>
+
+        <div id="mainSection" hidden>
+            <div class="grid cols-2" style="max-width:68rem; margin:2rem auto; align-items:start">
+                <!-- Add Schedule Item -->
+                <section class="panel pad reveal">
+                    <h2 style="margin-bottom:1rem">Add Class / Work / Meeting</h2>
+                    <form id="schedForm" class="form-grid" novalidate>
+                        <div class="field">
+                            <label for="scTitle">Title *</label>
+                            <input id="scTitle" type="text" maxlength="100" placeholder="e.g. Machine Learning Lab" required>
+                        </div>
+                        <div class="grid cols-2">
+                            <div class="field">
+                                <label for="scStart">Start time *</label>
+                                <input id="scStart" type="time" required>
+                            </div>
+                            <div class="field">
+                                <label for="scEnd">End time</label>
+                                <input id="scEnd" type="time">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="label">Select days (Sunday to Saturday)</div>
+                            <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.3rem" id="dayBtns">
+                                <label class="check"><input type="checkbox" name="days" value="Sun"> Sun</label>
+                                <label class="check"><input type="checkbox" name="days" value="Mon"> Mon</label>
+                                <label class="check"><input type="checkbox" name="days" value="Tue"> Tue</label>
+                                <label class="check"><input type="checkbox" name="days" value="Wed"> Wed</label>
+                                <label class="check"><input type="checkbox" name="days" value="Thu"> Thu</label>
+                                <label class="check"><input type="checkbox" name="days" value="Fri"> Fri</label>
+                                <label class="check"><input type="checkbox" name="days" value="Sat"> Sat</label>
+                            </div>
+                            <p class="field-note">Or pick a specific date:</p>
+                            <input id="scDate" type="date" style="margin-top:0.3rem">
+                        </div>
+                        <div class="field">
+                            <label for="scLocation">Location / Room (optional)</label>
+                            <input id="scLocation" type="text" maxlength="80" placeholder="e.g. Block C, Room 204">
+                        </div>
+                        <p class="form-msg" id="schedMsg" role="status"></p>
+                        <div class="btn-row">
+                            <button class="btn3d" type="submit">Save to Timetable</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Quick Weekly Reminder Form -->
+                <section class="panel pad reveal">
+                    <h2 style="margin-bottom:1rem">Add Weekly / Day Reminder</h2>
+                    <form id="weekRemForm" class="form-grid" novalidate>
+                        <div class="field">
+                            <label for="wrText">Reminder note *</label>
+                            <input id="wrText" type="text" maxlength="200" placeholder="e.g. Send project update / Doctor appointment" required>
+                        </div>
+                        <div class="grid cols-2">
+                            <div class="field">
+                                <label for="wrTime">Reminder time *</label>
+                                <input id="wrTime" type="time" required>
+                            </div>
+                            <div class="field">
+                                <label for="wrRepeat">Repeat</label>
+                                <select id="wrRepeat">
+                                    <option value="weekly">Selected days weekly</option>
+                                    <option value="daily">Every day (Sun–Sun)</option>
+                                    <option value="once">Once</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="label">Which days?</div>
+                            <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.3rem">
+                                <label class="check"><input type="checkbox" name="remDays" value="Sun"> Sun</label>
+                                <label class="check"><input type="checkbox" name="remDays" value="Mon"> Mon</label>
+                                <label class="check"><input type="checkbox" name="remDays" value="Tue"> Tue</label>
+                                <label class="check"><input type="checkbox" name="remDays" value="Wed"> Wed</label>
+                                <label class="check"><input type="checkbox" name="remDays" value="Thu"> Thu</label>
+                                <label class="check"><input type="checkbox" name="remDays" value="Fri"> Fri</label>
+                                <label class="check"><input type="checkbox" name="remDays" value="Sat"> Sat</label>
+                            </div>
+                        </div>
+                        <p class="form-msg" id="wrMsg" role="status"></p>
+                        <div class="btn-row">
+                            <button class="btn3d amber" type="submit">Save Reminder</button>
+                            <a class="btn3d small ghost" href="reminders.html">All Reminders</a>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Sunday to Sunday 1-Week Grid -->
+            <section style="max-width:68rem; margin:2.5rem auto">
+                <h2 style="margin-bottom:0.5rem">Your Week (Sunday to Sunday)</h2>
+                <p class="muted" style="margin-bottom:1.4rem">Friday reads this exact weekly view whenever you ask about any day.</p>
+                <div id="weekGrid" class="grid cols-2" style="gap:1.1rem"></div>
+            </section>
+        </div>
+    </main>
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/schedule.js"></script>
+</body>
+</html>
